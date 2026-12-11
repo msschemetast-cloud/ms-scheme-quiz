@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用後回饋表 · La Prime</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --white: #FFFFFF;
+  --ivory: #FDF9F6;
+  --blush: #F9EEE8;
+  --pink-light: #F5DDD5;
+  --pink: #E8B4A4;
+  --rose: #C9896E;
+  --rose-deep: #A86B52;
+  --gold: #C8A882;
+  --gold-light: #E8D5B8;
+  --text: #3A2820;
+  --text-mid: #6B4E42;
+  --text-soft: #9B7B6E;
+  --border: #EDD8CC;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--ivory);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── DECORATIVE BG ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,180,164,0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -150px; left: -150px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,168,130,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HERO HEADER ── */
+header {
+  position: relative;
+  background: linear-gradient(160deg, #fff 0%, #FDF0EA 50%, #F8E4D8 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.header-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.header-deco svg { width: 100%; height: 100%; }
+
+.header-inner {
+  position: relative;
+  z-index: 2;
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--gold-light);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.8);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.brand-badge::before, .brand-badge::after {
+  content: '◇';
+  font-size: 8px;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+header h1 em { color: var(--rose); font-style: italic; }
+
+.header-en {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.header-desc {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.9;
+  max-width: 380px;
+  margin: 0 auto 20px;
+  font-weight: 300;
+}
+
+.privacy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--pink-light);
+  border-radius: 20px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  background: var(--pink-light);
+  height: 3px;
+  position: relative;
+  z-index: 1;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── SECTION ── */
+.section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(58,40,32,0.05);
+}
+
+.section-head {
+  background: linear-gradient(135deg, var(--blush), #fff);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: #fff;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+.section-subtitle {
+  font-size: 11px;
+  color: var(--text-soft);
+  margin-top: 2px;
+  letter-spacing: 0.06em;
+}
+
+.section-body { padding: 20px 24px 24px; }
+
+/* ── BASIC INFO ── */
+.info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.info-row.single { grid-template-columns: 1fr; }
+.field-wrap { display: flex; flex-direction: column; gap: 6px; }
+.field-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.field-input {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--ivory);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field-input:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(201,137,110,0.1);
+}
+.field-input::placeholder { color: var(--text-soft); opacity: 0.5; }
+
+/* ── QUESTION ── */
+.question { margin-bottom: 22px; }
+.question:last-child { margin-bottom: 0; }
+.q-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+.q-no {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  color: var(--rose);
+  min-width: 22px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+.q-content { display: flex; flex-direction: column; gap: 3px; }
+.q-multi-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  background: var(--gold-light);
+  padding: 2px 8px;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+/* ── CHIPS ── */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 9px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  font-size: 13px;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.chip:hover { border-color: var(--pink); color: var(--rose); }
+.chip.on {
+  border-color: var(--rose);
+  background: linear-gradient(135deg, #FDF0EA, #FAE8DF);
+  color: var(--rose-deep);
+  font-weight: 500;
+}
+
+/* ── TEXTAREA ── */
+.q-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--ivory);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+.q-textarea:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(201,137,110,0.1);
+}
+.q-textarea::placeholder { color: var(--text-soft); opacity: 0.5; }
+
+/* ── OTHER INPUT ── */
+.other-input-wrap {
+  display: none;
+  margin-top: 10px;
+}
+.other-input-wrap.show { display: block; }
+.other-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--rose);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: #FDF8F6;
+  outline: none;
+}
+.other-input::placeholder { color: var(--text-soft); opacity: 0.5; }
+
+/* ── DIVIDER ── */
+.q-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+  opacity: 0.5;
+}
+
+/* ── SUBMIT ── */
+.submit-wrap { margin-top: 24px; }
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(201,137,110,0.3);
+}
+.submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,137,110,0.4); }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.submit-note { font-size: 11.5px; color: var(--text-soft); text-align: center; margin-top: 10px; line-height: 1.6; }
+
+.status-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  display: none;
+}
+.status-box.sending { background: #FDF6F0; border: 1px solid var(--border); color: var(--text-soft); display: block; }
+.status-box.success { background: #F2F9F4; border: 1px solid #9EC9A4; color: #4A7E52; display: block; }
+.status-box.error   { background: #FDF3F1; border: 1px solid #E8A8A0; color: #A05050; display: block; }
+
+/* ── THANK YOU ── */
+#ty-screen {
+  display: none;
+  text-align: center;
+  padding: 60px 20px;
+  animation: fadeUp 0.6s ease;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.ty-rose {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blush), var(--pink-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 24px;
+  box-shadow: 0 8px 32px rgba(232,180,164,0.4);
+}
+.ty-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.ty-name { color: var(--rose); font-style: italic; }
+.ty-line {
+  width: 40px; height: 1px;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  margin: 20px auto;
+}
+.ty-desc {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 2;
+  max-width: 360px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+.ty-sign {
+  margin-top: 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  header h1 { font-size: 24px; }
+  .section-body { padding: 16px 16px 20px; }
+  .info-row { grid-template-columns: 1fr; }
+  .chip { font-size: 12px; padding: 8px 13px; }
+}
+
+  /* ── CLOSING BLOCK ── */
+  .closing-block {
+    background: linear-gradient(160deg, #FFF8F5, #FDF0EA);
+    border: 1px solid var(--pink-light);
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .closing-deco {
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 0.3em;
+  }
+  .closing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--rose-deep);
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .closing-body {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 2;
+    font-weight: 300;
+  }
+  .closing-highlight {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--rose);
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .closing-line {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    margin: 20px auto 0;
+    opacity: 0.5;
+  }
+  }
+  .chips.scale { gap: 6px; }
+  .chips.scale .chip { min-width: 40px; text-align: center; padding: 9px 0; flex: 1 0 40px; }
+  .scale-legend { display:flex; justify-content:space-between; font-size:11px; color:var(--text-soft); margin-top:8px; }
+  .field-hint { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-deco">
+    <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="350" cy="40" r="120" fill="rgba(232,180,164,0.12)"/>
+      <circle cx="20" cy="200" r="80" fill="rgba(200,168,130,0.1)"/>
+      <circle cx="200" cy="260" r="60" fill="rgba(245,221,213,0.15)"/>
+      <circle cx="380" cy="180" r="50" fill="rgba(232,180,164,0.08)"/>
+    </svg>
+  </div>
+  <div class="header-inner">
+    <div class="brand-badge">MS Scheme · La Prime</div>
+    <h1>使用後<br><em>回饋表</em></h1>
+    <div class="header-en">After-Care Feedback</div>
+    <p class="header-desc">
+      用了一段時間，想聽聽妳真實的感受<br>
+      妳的回饋會讓我們更懂妳<br>
+      也能給妳下一步更適合的建議
+    </p>
+    <div class="privacy-chip">🔒 資料僅用於保養建議與匿名統計</div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<main>
+<div id="survey-screen">
+
+  <!-- 基本資料 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">✦</div>
+      <div>
+        <div class="section-title">基本資料</div>
+        <div class="section-subtitle">Basic Information</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="info-row">
+        <div class="field-wrap">
+          <div class="field-label">姓名 *</div>
+          <input class="field-input" id="f-name" type="text" placeholder="請輸入姓名" oninput="calcProgress()"/>
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">手機號碼 *</div>
+          <input class="field-input" id="f-phone" type="tel" inputmode="numeric" maxlength="12" placeholder="0912345678" oninput="calcProgress()"/>
+          <div class="field-hint">請填第一次健檢表時的同一支手機</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第一部分 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">一</div>
+      <div>
+        <div class="section-title">使用狀況</div>
+        <div class="section-subtitle">How You Use It</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">1.</span><div class="q-content"><span>La Prime 用了多久呢？</span></div></div>
+        <div class="chips" data-q="q1">
+          <div class="chip" onclick="pick(this)">A. 1 週內</div>
+          <div class="chip" onclick="pick(this)">B. 2–3 週</div>
+          <div class="chip" onclick="pick(this)">C. 約 1 個月</div>
+          <div class="chip" onclick="pick(this)">D. 1 個月以上</div>
+          <div class="chip other-trigger" onclick="pick(this)">E. 其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-q1"><input class="other-input" placeholder="請描述..." /></div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">2.</span><div class="q-content"><span>日常保養大概多久擦一次？</span></div></div>
+        <div class="chips" data-q="q2">
+          <div class="chip" onclick="pick(this)">A. 每天</div>
+          <div class="chip" onclick="pick(this)">B. 一週 3–5 次</div>
+          <div class="chip" onclick="pick(this)">C. 想到才擦</div>
+          <div class="chip other-trigger" onclick="pick(this)">D. 其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-q2"><input class="other-input" placeholder="請描述..." /></div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">3.</span><div class="q-content"><span>一週一次的深層保養有做嗎？</span></div></div>
+        <div class="chips" data-q="q3">
+          <div class="chip" onclick="pick(this)">A. 每週都有</div>
+          <div class="chip" onclick="pick(this)">B. 偶爾</div>
+          <div class="chip" onclick="pick(this)">C. 還沒開始</div>
+          <div class="chip other-trigger" onclick="pick(this)">D. 其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-q3"><input class="other-input" placeholder="請描述..." /></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 第二部分 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">二</div>
+      <div>
+        <div class="section-title">使用後的感受</div>
+        <div class="section-subtitle">How You Feel Now</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">4.</span><div class="q-content"><span>現在私密處的困擾程度，大概幾分？</span></div></div>
+        <div class="chips scale" data-q="q4">
+          <div class="chip" onclick="pick(this)">1</div><div class="chip" onclick="pick(this)">2</div><div class="chip" onclick="pick(this)">3</div><div class="chip" onclick="pick(this)">4</div><div class="chip" onclick="pick(this)">5</div>
+          <div class="chip" onclick="pick(this)">6</div><div class="chip" onclick="pick(this)">7</div><div class="chip" onclick="pick(this)">8</div><div class="chip" onclick="pick(this)">9</div><div class="chip" onclick="pick(this)">10</div>
+        </div>
+        <div class="scale-legend"><span>1 幾乎沒困擾</span><span>10 非常困擾</span></div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">5.</span><div class="q-content"><span>用了之後，最有感的變化是？</span><span class="q-multi-tag">可多選</span></div></div>
+        <div class="chips" data-q="q5" data-multi="true">
+          <div class="chip" onclick="pick(this)">A. 悶熱感變少</div>
+          <div class="chip" onclick="pick(this)">B. 氣味比較清爽</div>
+          <div class="chip" onclick="pick(this)">C. 比較不乾澀</div>
+          <div class="chip" onclick="pick(this)">D. 癢癢的感覺變少</div>
+          <div class="chip" onclick="pick(this)">E. 整體更舒服、更有自信</div>
+          <div class="chip" onclick="pick(this)">F. 還沒有明顯感覺</div>
+          <div class="chip other-trigger" onclick="pick(this)">G. 其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-q5"><input class="other-input" placeholder="請描述妳的感受..." /></div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">6.</span><div class="q-content"><span>擦起來的感覺如何？</span></div></div>
+        <div class="chips" data-q="q6">
+          <div class="chip" onclick="pick(this)">A. 很舒服，喜歡</div>
+          <div class="chip" onclick="pick(this)">B. 還可以</div>
+          <div class="chip" onclick="pick(this)">C. 還不太習慣</div>
+          <div class="chip other-trigger" onclick="pick(this)">D. 其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-q6"><input class="other-input" placeholder="請描述..." /></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 第三部分 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">三</div>
+      <div>
+        <div class="section-title">接下來</div>
+        <div class="section-subtitle">What's Next</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">7.</span><div class="q-content"><span>會想繼續用下去嗎？</span></div></div>
+        <div class="chips" data-q="q7">
+          <div class="chip" onclick="pick(this)">A. 會，想再買</div>
+          <div class="chip" onclick="pick(this)">B. 想再用一陣子觀察</div>
+          <div class="chip" onclick="pick(this)">C. 暫時不會</div>
+          <div class="chip other-trigger" onclick="pick(this)">D. 其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-q7"><input class="other-input" placeholder="請描述..." /></div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">8.</span><div class="q-content"><span>會推薦給身邊的姐妹嗎？</span></div></div>
+        <div class="chips" data-q="q8">
+          <div class="chip" onclick="pick(this)">A. 一定會</div>
+          <div class="chip" onclick="pick(this)">B. 可能會</div>
+          <div class="chip" onclick="pick(this)">C. 還在考慮</div>
+          <div class="chip other-trigger" onclick="pick(this)">D. 其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-q8"><input class="other-input" placeholder="請描述..." /></div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">9.</span><div class="q-content"><span>願意讓我們分享妳的使用心得嗎？</span></div></div>
+        <div class="chips" data-q="q9">
+          <div class="chip" onclick="pick(this)">A. 願意，匿名分享</div>
+          <div class="chip" onclick="pick(this)">B. 願意，可以用我的名字</div>
+          <div class="chip" onclick="pick(this)">C. 不方便</div>
+        </div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
+        <div class="q-text"><span class="q-no">10.</span><div class="q-content"><span>還有什麼想跟我們說的嗎？</span></div></div>
+        <textarea class="q-textarea" id="q10" rows="3" placeholder="例：最喜歡的地方、還想改善的狀況，都可以告訴我們"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap">
+
+    <div class="closing-block">
+      <div class="closing-deco">✦</div>
+      <p class="closing-title">謝謝妳願意說</p>
+      <p class="closing-body">
+        每一個細微的變化<br>
+        都是妳認真對待自己的證明。<br><br>
+        <span class="closing-highlight">送出後，我們會看完妳的回饋<br>
+        再給妳下一階段的保養建議。</span>
+      </p>
+      <div class="closing-line"></div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="doSubmit()">送出回饋 🌸</button>
+    <div class="status-box" id="statusBox"></div>
+  </div>
+
+</div>
+
+<!-- THANK YOU -->
+<div id="ty-screen">
+  <div class="ty-rose">🌸</div>
+  <div class="ty-title">謝謝妳，<span class="ty-name" id="tyName"></span></div>
+  <div class="ty-line"></div>
+  <div class="ty-desc">
+    妳的回饋已成功送出。<br><br>
+    我們會仔細看過，<br>
+    再跟妳分享<br>
+    <strong style="color:var(--rose)">下一步的保養建議</strong>。
+  </div>
+  <div class="ty-sign">— MS Scheme 專屬顧問團隊</div>
+</div>
+
+</main>
+
+<script>
+const WEBHOOK = 'https://script.google.com/macros/s/AKfycbzva5IY8tj4XJwUsnCdiPQ2BZagE7K5vTcjiKBScNO3yl0DAWpiLqpKkxgLAfJxygPMTA/exec';
+const TOTAL = ['q1','q2','q3','q4','q5','q6','q7','q8','q9'];
+
+function pick(el) {
+  const group = el.closest('.chips');
+  const isMulti = group.dataset.multi === 'true';
+  if (!isMulti) group.querySelectorAll('.chip').forEach(c => { if (c !== el) c.classList.remove('on'); });
+  el.classList.toggle('on');
+  const otherWrap = document.getElementById('other-' + group.dataset.q);
+  if (otherWrap) {
+    const trig = group.querySelector('.other-trigger');
+    otherWrap.classList.toggle('show', !!(trig && trig.classList.contains('on')));
+  }
+  calcProgress();
+}
+
+function getVal(qId) {
+  const g = document.querySelector(`[data-q="${qId}"]`);
+  if (!g) return '未填';
+  const otherWrap = document.getElementById('other-' + qId);
+  const otherText = otherWrap ? otherWrap.querySelector('.other-input').value.trim() : '';
+  const sel = [...g.querySelectorAll('.chip.on')].map(c => {
+    const t = c.textContent.trim();
+    return (c.classList.contains('other-trigger') && otherText) ? '其他：' + otherText : t;
+  });
+  return sel.length ? sel.join('、') : '未填';
+}
+
+function cleanPhone() {
+  return document.getElementById('f-phone').value.replace(/\D/g, '');
+}
+
+function calcProgress() {
+  let done = 0, total = TOTAL.length + 2;
+  if (document.getElementById('f-name').value.trim()) done++;
+  if (cleanPhone().length === 10) done++;
+  TOTAL.forEach(q => { if (document.querySelector(`[data-q="${q}"] .chip.on`)) done++; });
+  document.getElementById('progressFill').style.width = Math.round(done / total * 100) + '%';
+}
+
+async function doSubmit() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = cleanPhone();
+  const box = document.getElementById('statusBox');
+  if (!name) { box.className = 'status-box error'; box.textContent = '請填寫姓名喔'; return; }
+  if (!/^09\d{8}$/.test(phone)) { box.className = 'status-box error'; box.textContent = '手機號碼請填 09 開頭的 10 位數字'; return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  box.className = 'status-box sending';
+  box.textContent = '⏳ 送出中，請稍候...';
+
+  const now = new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' });
+  const row = [
+    now, name, "'" + phone,
+    getVal('q1'), getVal('q2'), getVal('q3'),
+    getVal('q4'), getVal('q5'), getVal('q6'),
+    getVal('q7'), getVal('q8'), getVal('q9'),
+    document.getElementById('q10').value.trim() || '未填',
+  ];
+
+  try {
+    const res = await fetch(WEBHOOK, { method: 'POST', body: JSON.stringify({ row, sheet: '使用後回饋' }) });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('survey-screen').style.display = 'none';
+      document.getElementById('ty-screen').style.display = 'block';
+      document.getElementById('tyName').textContent = name;
+      window.scrollTo(0, 0);
+    } else { throw new Error(); }
+  } catch {
+    box.className = 'status-box error';
+    box.textContent = '⚠️ 送出失敗，請截圖傳給顧問，或稍後再試。';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
