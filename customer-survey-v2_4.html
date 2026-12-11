@@ -468,6 +468,9 @@ main {
     margin: 20px auto 0;
     opacity: 0.5;
   }
+  .chips.scale { gap: 6px; }
+  .chips.scale .chip { min-width: 40px; text-align: center; padding: 9px 0; flex: 1 0 40px; }
+  .scale-legend { display:flex; justify-content:space-between; font-size:11px; color:var(--text-soft); margin-top:8px; }
 </style>
 </head>
 <body>
@@ -490,7 +493,7 @@ main {
       給妳量身打造最有效的高效保養方案<br>
       請放心填寫以下問題
     </p>
-    <div class="privacy-chip">🔒 妳提供的資訊僅供專業顧問診斷使用</div>
+    <div class="privacy-chip">🔒 資料僅用於保養建議與匿名統計</div>
   </div>
 </header>
 
@@ -523,9 +526,29 @@ main {
       </div>
       <div class="info-row single">
         <div class="field-wrap">
-          <div class="field-label">聯絡電話</div>
-          <input class="field-input" id="f-phone" type="text" placeholder="請輸入手機號碼"/>
+          <div class="field-label">手機號碼 *</div>
+          <input class="field-input" id="f-phone" type="tel" inputmode="numeric" maxlength="12" placeholder="0912345678"/>
         </div>
+      </div>
+      <div class="question" style="margin-top:18px">
+        <div class="q-text"><div class="q-content"><span>年齡區間</span></div></div>
+        <div class="chips" data-q="age">
+          <div class="chip" onclick="pick(this)">20–29</div>
+          <div class="chip" onclick="pick(this)">30–39</div>
+          <div class="chip" onclick="pick(this)">40–49</div>
+          <div class="chip" onclick="pick(this)">50 以上</div>
+        </div>
+      </div>
+      <div class="question">
+        <div class="q-text"><div class="q-content"><span>從哪裡認識我們的？</span></div></div>
+        <div class="chips" data-q="src">
+          <div class="chip" onclick="pick(this)">IG</div>
+          <div class="chip" onclick="pick(this)">朋友介紹</div>
+          <div class="chip" onclick="pick(this)">診所</div>
+          <div class="chip" onclick="pick(this)">私密茶會</div>
+          <div class="chip other-trigger" onclick="pick(this)">其他</div>
+        </div>
+        <div class="other-input-wrap" id="other-src"><input class="other-input" placeholder="請告訴我們..." /></div>
       </div>
     </div>
   </div>
@@ -724,6 +747,17 @@ main {
       <div class="q-divider"></div>
 
       <div class="question">
+        <div class="q-text"><span class="q-no">13.</span><div class="q-content"><span>現在私密處的困擾程度，大概幾分？</span></div></div>
+        <div class="chips scale" data-q="score">
+          <div class="chip" onclick="pick(this)">1</div><div class="chip" onclick="pick(this)">2</div><div class="chip" onclick="pick(this)">3</div><div class="chip" onclick="pick(this)">4</div><div class="chip" onclick="pick(this)">5</div>
+          <div class="chip" onclick="pick(this)">6</div><div class="chip" onclick="pick(this)">7</div><div class="chip" onclick="pick(this)">8</div><div class="chip" onclick="pick(this)">9</div><div class="chip" onclick="pick(this)">10</div>
+        </div>
+        <div class="scale-legend"><span>1 幾乎沒困擾</span><span>10 非常困擾</span></div>
+      </div>
+
+      <div class="q-divider"></div>
+
+      <div class="question">
         <div class="q-text"><span class="q-no">12.</span><div class="q-content"><span>過去嘗試過什麼樣的私密保養？效果如何呢？</span></div></div>
         <textarea class="q-textarea" id="q12" rows="3" placeholder="例：曾使用過私密清潔液，效果有限。/ 第一次嘗試私密保養品。"></textarea>
       </div>
@@ -815,10 +849,12 @@ function calcProgress() {
 
 async function doSubmit() {
   const name = document.getElementById('f-name').value.trim();
-  if (!name) { alert('請填寫姓名！'); return; }
+  const box = document.getElementById('statusBox');
+  const phone = document.getElementById('f-phone').value.replace(/\D/g, '');
+  if (!name) { box.className = 'status-box error'; box.textContent = '請填寫姓名喔'; return; }
+  if (!/^09\d{8}$/.test(phone)) { box.className = 'status-box error'; box.textContent = '手機號碼請填 09 開頭的 10 位數字'; return; }
 
   const btn = document.getElementById('submitBtn');
-  const box = document.getElementById('statusBox');
   btn.disabled = true;
   box.className = 'status-box sending';
   box.textContent = '⏳ 送出中，請稍候...';
@@ -827,13 +863,14 @@ async function doSubmit() {
   const row = [
     now, name,
     document.getElementById('f-birthday').value || '未填',
-    document.getElementById('f-phone').value || '未填',
+    "'" + phone,
     getVal('q1'), getVal('q2'), getVal('q3'),
     getVal('q4'), getVal('q5'), getVal('q6'),
     document.getElementById('q7').value || '未填',
     getVal('q8'), getVal('q9'), getVal('q10'),
     getVal('q11'),
     document.getElementById('q12').value || '未填',
+    getVal('age'), getVal('src'), getVal('score'),
   ];
 
   try {
